@@ -1,6 +1,6 @@
 # Bengali Thumbnail Maker
 
-Real-time thumbnail maker for Bengali short-video creators: type a hook
+Premium real-time thumbnail maker for Bengali short-video creators: type a hook
 headline, pick a brand template, and download a **1080×1920 PNG**
 (9:16 Reel thumbnail / first frame) — or a 1080×1080 square. One
 self-contained HTML file, no dependencies, works offline, no sign-up.
@@ -12,7 +12,9 @@ self-contained HTML file, no dependencies, works offline, no sign-up.
 **Live demo:** https://sharifulmilan.github.io/bengali-thumbnail-maker/
 (GitHub Pages, `main` branch / `docs` folder)
 
-This is a new project (version 0.1.0), built from real Bengali explainer
+Version 0.2.0 is a premium redesign (layered glow backgrounds, glass
+headline panel, gold-foil highlight, per-template motifs, studio UI),
+built from real Bengali explainer
 production rules: the thumbnail is the first frame, the hook is big and
 ≤6 words, one word is highlighted, text zones never overlap, and Reel
 safe areas (top UI, bottom caption/buttons) stay clear. Feedback and
@@ -21,13 +23,25 @@ contributions are welcome.
 ## Features
 
 - **Live canvas preview** at full 1080×1920, re-rendered on every keystroke
-- **5 brand templates** drawn in canvas (gradient + glow + pattern):
-  1. **Explainer Navy** — deep navy + gold/cyan, footer বাংলা এক্সপ্লেইনার
-  2. **Shariful Cream** — warm cream/ivory + deep green + gold,
-     letterspaced serif `SHARIFUL MILAN` footer
-  3. **Islamic Teal** — deep teal-black + ornate gold, arch frame
-  4. **Sunset Amber** — plum-to-ember gradient + gold
-  5. **Emerald Neon** — deep green + neon mint
+- **Premium canvas (v0.2):** layered multi-stop gradients, dual radial
+  glows, diagonal light sweep, fine grain, vignette, corner ornaments,
+  oversized faint Bengali watermark, and a glass headline panel with
+  accent tick — headline in extra-bold with the highlight word in a
+  **gold-foil gradient**, glass kicker pill with glowing dot, icon in a
+  double glowing ring, sub-line flanked by rules/diamonds, footer with
+  rule + diamond ornament
+- **5 brand templates**, each with its own motif drawn in canvas:
+  1. **Explainer Navy** — deep navy + gold/cyan, faint map contour
+     lines + glowing pin, footer বাংলা এক্সপ্লেইনার
+  2. **Shariful Cream** — warm cream/ivory + deep green + gold, elegant
+     thin double border frame, letterspaced serif `SHARIFUL MILAN`
+  3. **Islamic Teal** — deep teal-black + ornate gold, arch frame with
+     faint geometric star lattice
+  4. **Sunset Amber** — plum-to-ember gradient, sun disc + rays
+  5. **Emerald Neon** — deep green + neon mint, neon grid horizon
+- **Premium studio UI (v0.2):** ambient navy glow, gold-gradient title,
+  glass control cards, gradient template swatch cards, preset chips,
+  sticky phone-frame preview, gold download buttons
 - **Text controls:** kicker/eyebrow pill, big emoji/icon, multiline
   headline, highlight word/phrase in accent colour, sub-line, footer
   brand, headline size slider, centre/left alignment
