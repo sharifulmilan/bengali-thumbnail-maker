@@ -32,7 +32,23 @@ ok("templates: 5 brand templates, unique ids, required fields", () => {
     assert.strictEqual(t.bg.length, 3);
   });
   assert.strictEqual(T.getTemplate("nope").id, "explainer-navy");
-  assert.strictEqual(T.getTemplate("islamic-teal").pattern, "arch");
+  assert.strictEqual(T.getTemplate("islamic-teal").pattern, "arch");});
+
+ok("templates: premium v0.2 fields (motif, foil, glass panel, watermark)", () => {
+  const motifs = { "explainer-navy": "contour", "shariful-cream": "frame",
+    "islamic-teal": "arch", "sunset-amber": "sun", "emerald-neon": "horizon" };
+  T.TEMPLATES.forEach(t => {
+    assert.strictEqual(t.motif, motifs[t.id], t.id + " motif");
+    assert.strictEqual(t.pattern, t.motif, t.id + " pattern=motif");
+    assert.strictEqual(t.foil.length, 3, t.id + " foil stops");
+    t.foil.forEach(c => assert(/^#[0-9a-f]{6}$/i.test(c), t.id + " foil hex"));
+    assert(t.panel.startsWith("rgba(") && t.panelLine.startsWith("rgba("), t.id + " glass");
+    assert(t.kickerGlass.startsWith("rgba("), t.id + " kicker glass");
+    assert(t.watermark && t.watermark.length >= 1, t.id + " watermark");
+    assert(t.glow && t.glow2, t.id + " dual glows");
+    assert.strictEqual(typeof t.light, "boolean", t.id + " light flag");
+  });
+  assert.strictEqual(T.getTemplate("shariful-cream").light, true);
 });
 
 ok("presets: original hooks load with valid template + highlight inside headline", () => {
@@ -116,6 +132,38 @@ ok("pickRandomTemplate: never returns current", () => {
 
 ok("fontAt: size substituted", () => {
   assert(T.fontAt("800 {s}px sans-serif", 149.6).includes("150px"));
+});
+
+ok("hexA + hasBengali: premium colour/typography helpers", () => {
+  assert.strictEqual(T.hexA("#f5c542", 0.5), "rgba(245,197,66,0.5)");
+  assert.strictEqual(T.hexA("#fff", 1), "rgba(255,255,255,1)");
+  assert.strictEqual(T.hasBengali("বাংলা এক্সপ্লেইনার"), true);
+  assert.strictEqual(T.hasBengali("SHARIFUL MILAN"), false);
+  assert.strictEqual(T.hasBengali(""), false);
+});
+
+ok("panelRect: glass panel hugs content, stays in headline zone + canvas", () => {
+  [[1080, 1920], [1080, 1080]].forEach(([W, H]) => {
+    const z = T.zonesFor(W, H);
+    [true, false].forEach(center => {
+      const p = T.panelRect(z.headline, 700, 360, W, center);
+      assert(p.x >= W * 0.04 && p.x + p.w <= W * 0.96, "panel inside canvas");
+      assert(p.y >= z.headline.y && p.y + p.h <= z.headline.y + z.headline.h,
+        "panel inside headline zone (no overlap with icon/sub)");
+      assert(p.w >= 700 && p.h >= 360, "panel covers content");
+      if (center) assert(Math.abs((p.x + p.w / 2) - W / 2) <= 1, "centred");
+    });
+    const big = T.panelRect(z.headline, 5000, 5000, W, true);
+    assert(big.w <= W * 0.9 && big.h <= z.headline.h, "oversized content clamped");
+  });
+});
+
+ok("grainPoints: deterministic fine grain inside canvas", () => {
+  const a = T.grainPoints(1080, 1920, 750, 987654);
+  const b = T.grainPoints(1080, 1920, 750, 987654);
+  assert.deepStrictEqual(a, b);
+  assert.strictEqual(a.length, 750);
+  a.forEach(p => assert(p.x >= 0 && p.x <= 1080 && p.y >= 0 && p.y <= 1920));
 });
 
 console.log("\n" + passed + " tests passed");
