@@ -3,132 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bengali Thumbnail Maker — Real-Time Reel Thumbnail / থাম্বনেইল মেকার</title>
-<meta name="description" content="Make 1080×1920 Bengali Reel thumbnails in real time. Hook headline, highlight word, brand templates, PNG download. Free and offline.">
+<title>Bengali Thumbnail Maker — Premium Reel Thumbnails / থাম্বনেইল মেকার</title>
+<meta name="description" content="Make premium 1080×1920 Bengali Reel thumbnails in real time. Hook headline, gold highlight word, brand templates, PNG download. Free and offline.">
 <style>
-  :root{--navy:#071633;--gold:#f5c542;--cyan:#35d3f4;--ink:#eef3ff;--muted:#9fb2d8;--card:#0d2148;--line:#21407c}
+  :root{--navy:#050f26;--gold:#f5c542;--gold2:#ff9d2e;--cyan:#35d3f4;--ink:#f2f6ff;--muted:#a7b8dc;
+        --glass:rgba(16,36,78,.55);--glass2:rgba(10,24,56,.72);--line:rgba(140,175,255,.22);--line2:rgba(245,197,66,.45)}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 600px at 80% -10%,#16407f 0%,var(--navy) 55%);color:var(--ink);min-height:100vh}
-  header{padding:22px 18px 6px;text-align:center}
-  header h1{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.15}
-  header h1 .gold{color:var(--gold)}
-  header p{margin:8px auto 0;color:var(--muted);max-width:640px;font-size:15px;line-height:1.5}
-  main{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:18px}
-  @media(max-width:860px){main{grid-template-columns:1fr}}
-  .panel{background:linear-gradient(180deg,var(--card),#0a1c3e);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .panel h2{margin:0 0 12px;font-size:17px;color:var(--gold)}
-  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
-  input[type=text],textarea,select{width:100%;background:#071633;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 12px;font:inherit;font-size:16px}
-  textarea{resize:vertical;min-height:76px;line-height:1.45}
-  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
-  input[type=range]{width:100%;accent-color:var(--gold)}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--navy);color:var(--ink);min-height:100vh;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 620px at 85% -10%,rgba(29,95,209,.55),transparent 60%),
+      radial-gradient(760px 560px at -10% 30%,rgba(53,211,244,.20),transparent 60%),
+      radial-gradient(820px 640px at 60% 115%,rgba(245,197,66,.16),transparent 62%),
+      linear-gradient(165deg,#04102a 0%,#071633 45%,#0a2050 100%)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,black,transparent 55%);mask-image:linear-gradient(180deg,black,transparent 55%)}
+  header{padding:34px 18px 8px;text-align:center}
+  .badge{display:inline-block;padding:6px 16px;border:1px solid var(--line2);border-radius:999px;
+         background:rgba(245,197,66,.08);color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  header h1{margin:16px 0 0;font-size:clamp(30px,6vw,52px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
+  header h1 .gold{background:linear-gradient(100deg,#ffe9a8,#f5c542 45%,#ff9d2e 80%,#ffe9a8);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin:12px auto 0;color:var(--muted);max-width:680px;font-size:15.5px;line-height:1.65}
+  .rule{width:120px;height:3px;margin:20px auto 4px;border-radius:3px;
+        background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent)}
+  main{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:24px;max-width:1220px;margin:0 auto;padding:20px 18px 8px;align-items:start}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .panel{background:linear-gradient(165deg,var(--glass),var(--glass2));border:1px solid var(--line);border-radius:22px;
+         padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);
+         backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .panel h2{margin:0 0 14px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .panel h2 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231600;font-size:14px;font-weight:900;flex:none;
+    box-shadow:0 4px 14px rgba(245,197,66,.4)}
+  .panel h2 .en{color:var(--muted);font-weight:600;font-size:13.5px}
+  .group{margin-top:26px}.group:first-child{margin-top:0}
+  label{display:block;font-size:13px;color:var(--muted);margin:15px 0 6px;font-weight:600}
+  input[type=text],textarea,select{width:100%;background:rgba(4,14,36,.65);border:1px solid var(--line);border-radius:13px;
+    color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+  textarea{resize:vertical;min-height:78px;line-height:1.5;font-weight:700}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,66,.22)}
+  input[type=range]{width:100%;accent-color:var(--gold);height:28px;cursor:pointer}
   .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-  button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#10295c;color:var(--ink);padding:11px 14px;font-weight:700}
-  button:hover{border-color:var(--gold)}
-  button.primary{background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#231600;border:none}
-  button.cyan{background:linear-gradient(135deg,var(--cyan),#2b7fff);color:#00182b;border:none}
-  .templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}
-  .tpl{padding:10px 8px;font-size:13px;line-height:1.3}
-  .tpl .sw{display:block;height:34px;border-radius:8px;margin-bottom:7px;border:1px solid rgba(255,255,255,.25)}
-  .tpl.active{outline:2px solid var(--gold);outline-offset:1px}
-  .presets{display:flex;flex-direction:column;gap:8px}
-  .presets button{text-align:left;font-weight:600}
-  .hint{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}
+  button{font:inherit;cursor:pointer;border-radius:13px;border:1px solid var(--line);
+         background:rgba(20,44,96,.6);color:var(--ink);padding:11px 14px;font-weight:700;transition:transform .12s,border-color .12s,box-shadow .12s}
+  button:hover{border-color:var(--line2);transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.primary{background:linear-gradient(135deg,#ffe9a8,var(--gold) 45%,var(--gold2));color:#231600;border:none;
+    box-shadow:0 10px 26px rgba(245,197,66,.35);padding:14px 22px;font-size:16px}
+  button.cyan{background:linear-gradient(135deg,#9beaff,var(--cyan) 50%,#2b7fff);color:#00182b;border:none;
+    box-shadow:0 10px 26px rgba(53,211,244,.28);padding:14px 22px;font-size:16px}
+  .templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:11px}
+  .tpl{padding:9px;text-align:left;font-size:13px;line-height:1.35;position:relative;border-radius:16px}
+  .tpl .sw{display:block;height:58px;border-radius:11px;margin-bottom:9px;border:1px solid rgba(255,255,255,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.35);position:relative;overflow:hidden}
+  .tpl .sw::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%)}
+  .tpl .bn{font-weight:800}.tpl .en{color:var(--muted);font-size:12px}
+  .tpl.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.55),0 12px 28px rgba(0,0,0,.4)}
+  .tpl.active::after{content:"✓";position:absolute;top:15px;right:15px;width:22px;height:22px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231600;font-weight:900;font-size:13px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .presets{display:flex;flex-wrap:wrap;gap:9px}
+  .presets button{border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;background:rgba(245,197,66,.07)}
+  .presets button:hover{background:rgba(245,197,66,.16)}
+  .hint{font-size:13px;color:var(--muted);line-height:1.55;margin-top:9px}
   .hint b{color:var(--gold)}
-  .check{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink);margin-top:14px;cursor:pointer}
-  .check input{width:19px;height:19px;accent-color:var(--gold)}
+  .check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);margin-top:16px;cursor:pointer;font-weight:600}
+  .check input{width:20px;height:20px;accent-color:var(--gold);cursor:pointer}
+  .preview-col{position:sticky;top:18px}
+  @media(max-width:900px){.preview-col{position:static}}
   .preview-wrap{text-align:center}
-  canvas#preview{width:min(100%,405px);aspect-ratio:9/16;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#071633}
-  .dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 18px 30px;line-height:1.7}
-  footer a{color:var(--gold)}
+  .phone{width:min(100%,400px);margin:6px auto 0;padding:14px 12px 18px;border-radius:44px;
+    background:linear-gradient(165deg,#1a2c52,#060f26 60%);border:1px solid rgba(160,190,255,.35);
+    box-shadow:0 34px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+  .phone .notch{width:110px;height:6px;border-radius:4px;background:rgba(255,255,255,.28);margin:0 auto 12px}
+  canvas#preview{width:100%;aspect-ratio:9/16;height:auto;display:block;border-radius:30px;background:#071633;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:16px 18px 34px;line-height:1.8}
+  footer a{color:var(--gold);text-decoration:none}footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <header>
+  <span class="badge">✦ Premium Studio · v0.2</span>
   <h1>Bengali <span class="gold">Thumbnail Maker</span></h1>
-  <p>বাংলা রিলের থাম্বনেইল বানান রিয়েল-টাইমে — হুক হেডলাইন লিখুন, টেমপ্লেট বাছুন, 1080×1920 PNG ডাউনলোড করুন।<br>
-  Type a hook headline, pick a template, download a 1080×1920 PNG. Free, offline, no sign-up.</p>
+  <p>বাংলা রিলের প্রিমিয়াম থাম্বনেইল বানান রিয়েল-টাইমে — হুক হেডলাইন লিখুন, টেমপ্লেট বাছুন, 1080×1920 PNG ডাউনলোড করুন।<br>
+  Type a hook headline, pick a brand template, download a premium 1080×1920 PNG. Free, offline, no sign-up.</p>
+  <div class="rule"></div>
 </header>
 <main>
   <section class="panel" aria-label="Controls">
-    <h2>১. টেমপ্লেট / Template</h2>
-    <div class="templates" id="templates"></div>
-    <div class="row" style="margin-top:10px"><button type="button" id="randomBtn">🎲 Random template</button></div>
-    <h2 style="margin-top:22px">২. লেখা / Text</h2>
-    <label for="kicker">Kicker / eyebrow (উপরের ছোট লেখা)</label>
-    <input type="text" id="kicker" value="বাংলাদেশের মানচিত্র" maxlength="60">
-    <label for="icon">Big icon / emoji (ঐচ্ছিক)</label>
-    <input type="text" id="icon" value="🗺️" maxlength="8">
-    <label for="headline">Big headline / বড় হুক হেডলাইন</label>
-    <textarea id="headline" maxlength="140">মাত্র ১৭৮ মিটার!</textarea>
-    <div class="hint" id="readHint"></div>
-    <label for="highlight">Highlight word / phrase (অ্যাকসেন্ট রঙে)</label>
-    <input type="text" id="highlight" value="১৭৮ মিটার" maxlength="60">
-    <label for="sub">Sub-line / নিচের লেখা</label>
-    <input type="text" id="sub" value="তিন বিঘা করিডোরের গল্প" maxlength="80">
-    <label for="footerText">Footer brand / ফুটার</label>
-    <input type="text" id="footerText" value="বাংলা এক্সপ্লেইনার" maxlength="60">
-    <label for="size">Headline size / হেডলাইন সাইজ: <span id="sizeVal">150</span>px</label>
-    <input type="range" id="size" min="80" max="200" step="2" value="150">
-    <label for="align">Alignment / সাজানো</label>
-    <select id="align">
-      <option value="center" selected>Center / মাঝখানে</option>
-      <option value="left">Left / বামে</option>
-    </select>
-    <label class="check"><input type="checkbox" id="guides"> Safe-zone guides (Reel UI areas)</label>
-    <h2 style="margin-top:22px">৩. উদাহরণ হুক / Example hooks</h2>
-    <div class="presets" id="presets"></div>
+    <div class="group">
+      <h2><span class="num">১</span> টেমপ্লেট <span class="en">/ Template</span></h2>
+      <div class="templates" id="templates"></div>
+      <div class="row" style="margin-top:12px"><button type="button" id="randomBtn">🎲 Random template</button></div>
+    </div>
+    <div class="group">
+      <h2><span class="num">২</span> লেখা <span class="en">/ Text</span></h2>
+      <label for="kicker">Kicker / eyebrow (উপরের ছোট লেখা)</label>
+      <input type="text" id="kicker" value="বাংলাদেশের মানচিত্র" maxlength="60">
+      <label for="icon">Big icon / emoji (ঐচ্ছিক)</label>
+      <input type="text" id="icon" value="🗺️" maxlength="8">
+      <label for="headline">Big headline / বড় হুক হেডলাইন</label>
+      <textarea id="headline" maxlength="140">মাত্র ১৭৮ মিটার!</textarea>
+      <div class="hint" id="readHint"></div>
+      <label for="highlight">Highlight word / phrase (সোনালি ফয়েলে)</label>
+      <input type="text" id="highlight" value="১৭৮ মিটার" maxlength="60">
+      <label for="sub">Sub-line / নিচের লেখা</label>
+      <input type="text" id="sub" value="তিন বিঘা করিডোরের গল্প" maxlength="80">
+      <label for="footerText">Footer brand / ফুটার</label>
+      <input type="text" id="footerText" value="বাংলা এক্সপ্লেইনার" maxlength="60">
+      <label for="size">Headline size / হেডলাইন সাইজ: <span id="sizeVal">150</span>px</label>
+      <input type="range" id="size" min="80" max="200" step="2" value="150">
+      <label for="align">Alignment / সাজানো</label>
+      <select id="align">
+        <option value="center" selected>Center / মাঝখানে</option>
+        <option value="left">Left / বামে</option>
+      </select>
+      <label class="check"><input type="checkbox" id="guides"> Safe-zone guides (Reel UI areas)</label>
+    </div>
+    <div class="group">
+      <h2><span class="num">৩</span> উদাহরণ হুক <span class="en">/ Example hooks</span></h2>
+      <div class="presets" id="presets"></div>
+    </div>
   </section>
-  <section class="panel preview-wrap" aria-label="Preview">
-    <h2>লাইভ প্রিভিউ / Live preview · 1080×1920</h2>
-    <canvas id="preview" width="1080" height="1920"></canvas>
+  <section class="panel preview-wrap preview-col" aria-label="Preview">
+    <h2 style="justify-content:center">লাইভ প্রিভিউ <span class="en">/ Live preview · 1080×1920</span></h2>
+    <div class="phone"><div class="notch"></div><canvas id="preview" width="1080" height="1920"></canvas></div>
     <div class="dl">
       <button type="button" class="primary" id="dlPortrait">⬇ PNG 1080×1920</button>
       <button type="button" class="cyan" id="dlSquare">⬇ PNG 1080×1080</button>
     </div>
-    <p class="hint">Tip: thumbnail = first frame. Big hook, ≤6 words, one highlight word.<br>
-    টিপস: থাম্বনেইলই প্রথম ফ্রেম — বড় হুক, ৬ শব্দের মধ্যে, একটা হাইলাইট শব্দ।</p>
+    <p class="hint">Tip: thumbnail = first frame. Big hook, ≤6 words, one gold highlight word.<br>
+    টিপস: থাম্বনেইলই প্রথম ফ্রেম — বড় হুক, ৬ শব্দের মধ্যে, একটা সোনালি হাইলাইট শব্দ।</p>
   </section>
 </main>
 <footer>
-  Bengali Thumbnail Maker v0.1.0 · by <b>Shariful Milan</b> · MIT licence<br>
+  Bengali Thumbnail Maker v0.2.0 · by <b>Shariful Milan</b> · MIT licence<br>
   <a href="https://github.com/sharifulmilan/bengali-thumbnail-maker">github.com/sharifulmilan/bengali-thumbnail-maker</a>
 </footer>
 <script>
 /*PURE-START*/
 "use strict";
+var BN_FONT="'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif";
 var TEMPLATES = [
   {id:"explainer-navy", name:"Explainer Navy", nameBn:"এক্সপ্লেইনার নেভি",
-   bg:["#04122e","#0b2a63","#123a7d"], glow:"#1d5fd1", pattern:"dots",
+   bg:["#030d24","#0a2560","#14418c"], glow:"#1d5fd1", glow2:"#35d3f4", pattern:"contour", motif:"contour",
+   watermark:"ব", light:false, foil:["#fff3c4","#f5c542","#c47f12"],
+   panel:"rgba(10,30,72,0.55)", panelLine:"rgba(160,195,255,0.35)",
    text:"#ffffff", accent:"#f5c542", accent2:"#35d3f4", sub:"#c9d9ff",
-   kickerBg:"#f5c542", kickerText:"#231600", footer:"#f5c542",
-   footerDefault:"বাংলা এক্সপ্লেইনার", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
-   footerFont:"700 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif", footerSpacing:2},
+   kickerBg:"#f5c542", kickerText:"#ffffff", kickerGlass:"rgba(5,18,48,0.62)", footer:"#f5c542",
+   footerDefault:"বাংলা এক্সপ্লেইনার", headlineFont:"900 {s}px "+BN_FONT,
+   footerFont:"700 {s}px "+BN_FONT, footerSpacing:2},
   {id:"shariful-cream", name:"Shariful Cream", nameBn:"শরিফুল ক্রিম",
-   bg:["#fff8ec","#fdf0d8","#f7e3bd"], glow:"#e9c46a", pattern:"grid",
+   bg:["#fffaf0","#fdf0d8","#f3dcb2"], glow:"#e9c46a", glow2:"#1d6a4a", pattern:"frame", motif:"frame",
+   watermark:"শ", light:true, foil:["#e8c96a","#b8860b","#7d5a06"],
+   panel:"rgba(255,255,255,0.55)", panelLine:"rgba(23,61,44,0.30)",
    text:"#173d2c", accent:"#b8860b", accent2:"#1d6a4a", sub:"#4a5d50",
-   kickerBg:"#173d2c", kickerText:"#fdf0d8", footer:"#173d2c",
-   footerDefault:"SHARIFUL MILAN", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   kickerBg:"#173d2c", kickerText:"#fdf0d8", kickerGlass:"rgba(23,61,44,0.94)", footer:"#173d2c",
+   footerDefault:"SHARIFUL MILAN", headlineFont:"900 {s}px "+BN_FONT,
    footerFont:"700 {s}px Georgia,'Times New Roman',serif", footerSpacing:10},
   {id:"islamic-teal", name:"Islamic Teal", nameBn:"ইসলামিক টিল",
-   bg:["#01181a","#02282b","#043a3a"], glow:"#0e6b5c", pattern:"arch",
+   bg:["#010f11","#02282b","#06504a"], glow:"#0e6b5c", glow2:"#e8c15a", pattern:"arch", motif:"arch",
+   watermark:"☪", light:false, foil:["#fff0bd","#e8c15a","#a87c1e"],
+   panel:"rgba(3,34,36,0.55)", panelLine:"rgba(232,193,90,0.40)",
    text:"#ffffff", accent:"#e8c15a", accent2:"#7fe3c3", sub:"#cfe8dd",
-   kickerBg:"#e8c15a", kickerText:"#231600", footer:"#e8c15a",
-   footerDefault:"Light of Allah", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   kickerBg:"#e8c15a", kickerText:"#ffffff", kickerGlass:"rgba(2,26,28,0.62)", footer:"#e8c15a",
+   footerDefault:"Light of Allah", headlineFont:"900 {s}px "+BN_FONT,
    footerFont:"700 {s}px Georgia,'Times New Roman',serif", footerSpacing:4},
   {id:"sunset-amber", name:"Sunset Amber", nameBn:"সানসেট অ্যাম্বার",
-   bg:["#2b0a1e","#6d1230","#b33a1f"], glow:"#ff8c42", pattern:"dots",
+   bg:["#1d0516","#57102e","#a83218"], glow:"#ff8c42", glow2:"#ff8fa3", pattern:"sun", motif:"sun",
+   watermark:"?", light:false, foil:["#fff0b3","#ffd166","#d98a12"],
+   panel:"rgba(52,10,34,0.50)", panelLine:"rgba(255,209,102,0.38)",
    text:"#ffffff", accent:"#ffd166", accent2:"#ff8fa3", sub:"#ffe3d3",
-   kickerBg:"#ffd166", kickerText:"#331a00", footer:"#ffd166",
-   footerDefault:"বাংলা এক্সপ্লেইনার", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
-   footerFont:"700 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif", footerSpacing:2},
+   kickerBg:"#ffd166", kickerText:"#ffffff", kickerGlass:"rgba(43,8,28,0.62)", footer:"#ffd166",
+   footerDefault:"বাংলা এক্সপ্লেইনার", headlineFont:"900 {s}px "+BN_FONT,
+   footerFont:"700 {s}px "+BN_FONT, footerSpacing:2},
   {id:"emerald-neon", name:"Emerald Neon", nameBn:"এমারল্ড নিয়ন",
-   bg:["#02120c","#04301f","#065c36"], glow:"#12d67f", pattern:"grid",
+   bg:["#010d08","#04301f","#07663c"], glow:"#12d67f", glow2:"#c6ff5e", pattern:"horizon", motif:"horizon",
+   watermark:"ব", light:false, foil:["#d8ffe9","#3dff9e","#0da85c"],
+   panel:"rgba(3,36,22,0.52)", panelLine:"rgba(61,255,158,0.38)",
    text:"#ffffff", accent:"#3dff9e", accent2:"#c6ff5e", sub:"#c9ffe2",
-   kickerBg:"#3dff9e", kickerText:"#02240f", footer:"#3dff9e",
-   footerDefault:"SHARIFUL MILAN", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
-   footerFont:"700 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif", footerSpacing:6}
+   kickerBg:"#3dff9e", kickerText:"#ffffff", kickerGlass:"rgba(2,28,17,0.62)", footer:"#3dff9e",
+   footerDefault:"SHARIFUL MILAN", headlineFont:"900 {s}px "+BN_FONT,
+   footerFont:"700 {s}px "+BN_FONT, footerSpacing:6}
 ];
 var PRESETS = [
   {label:"মাত্র ১৭৮ মিটার!", kicker:"বাংলাদেশের মানচিত্র", icon:"🗺️",
@@ -203,11 +265,11 @@ function zonesFor(W,H){
   var m=Math.round(W*0.075), portrait=H>W;
   var safeTop=Math.round(H*(portrait?0.115:0.06));
   var safeBottom=Math.round(H*(portrait?0.17:0.08));
-  var kickerH=Math.round(H*0.045), iconH=Math.round(H*(portrait?0.095:0.11));
+  var kickerH=Math.round(H*0.045), iconH=Math.round(H*(portrait?0.088:0.105));
   var footerH=Math.round(H*0.05);
   var y=safeTop;
-  var kicker={x:m,y:y,w:W-2*m,h:kickerH}; y+=kickerH+Math.round(H*0.018);
-  var icon={x:m,y:y,w:W-2*m,h:iconH}; y+=iconH+Math.round(H*0.015);
+  var kicker={x:m,y:y,w:W-2*m,h:kickerH}; y+=kickerH+Math.round(H*0.016);
+  var icon={x:m,y:y,w:W-2*m,h:iconH}; y+=iconH+Math.round(H*0.013);
   var footer={x:m,y:H-safeBottom-footerH,w:W-2*m,h:footerH};
   var subH=Math.round(H*0.075);
   var sub={x:m,y:footer.y-Math.round(H*0.025)-subH,w:W-2*m,h:subH};
@@ -221,11 +283,37 @@ function pickRandomTemplate(currentId, rand){
   return pool[Math.min(pool.length-1,Math.floor(r*pool.length))].id;
 }
 function fontAt(templateFont,size){ return templateFont.replace("{s}",String(Math.round(size))); }
+/* Premium helpers (pure, tested) */
+function hexA(hex,alpha){
+  var h=String(hex).replace("#","");
+  if(h.length===3) h=h.split("").map(function(c){return c+c;}).join("");
+  var n=parseInt(h,16);
+  return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+alpha+")";
+}
+function hasBengali(text){ return /[\u0980-\u09FF]/.test(text||""); }
+/* Glass panel hugs the headline block; never leaves the headline zone. */
+function panelRect(zone, contentW, contentH, W, center){
+  var padX=Math.round(W*0.062), padY=Math.round(W*0.052);
+  var w=Math.min(W-Math.round(W*0.1), Math.max(contentW+padX*2, W*0.52));
+  var h=Math.min(zone.h, contentH+padY*2);
+  var x=center?(W-w)/2:Math.max(Math.round(W*0.05), zone.x-padX);
+  if(x+w>W-Math.round(W*0.05)) x=W-Math.round(W*0.05)-w;
+  var y=zone.y+(zone.h-h)/2;
+  return {x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h),padX:padX,padY:padY};
+}
+/* Deterministic fine grain (same every render — no flicker). */
+function grainPoints(W,H,count,seed){
+  var s=(seed||1234567)>>>0, pts=[];
+  function rnd(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }
+  for(var i=0;i<count;i++) pts.push({x:Math.round(rnd()*W),y:Math.round(rnd()*H),r:rnd()<0.85?1.6:2.6,a:0.03+rnd()*0.06});
+  return pts;
+}
 if (typeof module!=="undefined" && module.exports){
   module.exports={TEMPLATES:TEMPLATES,PRESETS:PRESETS,getTemplate:getTemplate,
     countWords:countWords,readabilityHint:readabilityHint,splitHighlight:splitHighlight,
     wrapText:wrapText,fitFontSize:fitFontSize,zonesFor:zonesFor,
-    pickRandomTemplate:pickRandomTemplate,fontAt:fontAt};
+    pickRandomTemplate:pickRandomTemplate,fontAt:fontAt,
+    hexA:hexA,hasBengali:hasBengali,panelRect:panelRect,grainPoints:grainPoints};
 }
 /*PURE-END*/
 if (typeof document!=="undefined"){
@@ -238,7 +326,7 @@ if (typeof document!=="undefined"){
   TEMPLATES.forEach(function(t){
     var b=document.createElement("button");
     b.type="button"; b.className="tpl"; b.dataset.id=t.id;
-    b.innerHTML='<span class="sw" style="background:linear-gradient(135deg,'+t.bg[0]+','+t.bg[2]+')"></span>'+t.nameBn+'<br>'+t.name;
+    b.innerHTML='<span class="sw" style="background:radial-gradient(120px 70px at 85% 0%,'+hexA(t.glow,0.85)+',transparent),linear-gradient(135deg,'+t.bg[0]+','+t.bg[1]+' 55%,'+t.bg[2]+')"></span><span class="bn">'+t.nameBn+'</span><br><span class="en">'+t.name+'</span>';
     b.addEventListener("click",function(){
       state.template=t.id; $("footerText").value=t.footerDefault;
       syncTemplateButtons(); draw();
@@ -268,97 +356,312 @@ if (typeof document!=="undefined"){
     $("footerText").value=getTemplate(state.template).footerDefault;
     syncTemplateButtons(); draw();
   });
+
   function roundRect(c,x,y,w,h,r){
+    r=Math.min(r,w/2,h/2);
     c.beginPath();
     c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
     c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
   }
-  function drawBackground(c,W,H,t){
-    var g=c.createLinearGradient(0,0,W*0.3,H);
-    g.addColorStop(0,t.bg[0]); g.addColorStop(0.55,t.bg[1]); g.addColorStop(1,t.bg[2]);
-    c.fillStyle=g; c.fillRect(0,0,W,H);
-    var rg=c.createRadialGradient(W*0.82,H*0.16,40,W*0.82,H*0.16,W*0.95);
-    rg.addColorStop(0,t.glow+"55"); rg.addColorStop(1,"rgba(0,0,0,0)");
-    c.fillStyle=rg; c.fillRect(0,0,W,H);
-    c.save();
-    if(t.pattern==="dots"){
-      c.fillStyle="rgba(255,255,255,0.13)";
-      for(var x=54;x<W;x+=72) for(var y=54;y<H;y+=72){
-        c.beginPath(); c.arc(x,y,4,0,Math.PI*2); c.fill();
+  function diamond(c,cx,cy,r,fill){
+    c.beginPath(); c.moveTo(cx,cy-r); c.lineTo(cx+r,cy); c.lineTo(cx,cy+r); c.lineTo(cx-r,cy);
+    c.closePath(); c.fillStyle=fill; c.fill();
+  }
+  function star8(c,cx,cy,r,stroke,lw){
+    c.save(); c.strokeStyle=stroke; c.lineWidth=lw;
+    [0,Math.PI/4].forEach(function(rot){
+      c.beginPath();
+      for(var i=0;i<4;i++){
+        var a=rot+i*Math.PI/2, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+        if(i===0)c.moveTo(x,y); else c.lineTo(x,y);
       }
-    }else if(t.pattern==="grid"){
-      c.strokeStyle="rgba(120,90,20,0.14)"; c.lineWidth=2;
-      for(var gx=0;gx<=W;gx+=90){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,H);c.stroke();}
-      for(var gy=0;gy<=H;gy+=90){c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);c.stroke();}
-    }else if(t.pattern==="arch"){
-      c.strokeStyle=t.accent; c.globalAlpha=0.55; c.lineWidth=6;
-      var ax=W*0.09,aw=W*0.82,ay=H*0.07,ah=H*0.86,r=aw/2;
+      c.closePath(); c.stroke();
+    });
+    c.restore();
+  }
+  function glowSpot(c,x,y,r,color,alpha){
+    var g=c.createRadialGradient(x,y,10,x,y,r);
+    g.addColorStop(0,hexA(color,alpha)); g.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=g; c.fillRect(x-r,y-r,r*2,r*2);
+  }
+
+  function drawMotif(c,W,H,t){
+    c.save();
+    if(t.motif==="contour"){
+      /* faint map contour lines around a glowing pin, top-right + echo bottom-left */
+      [[W*0.86,H*0.20,1],[W*0.08,H*0.88,0.8]].forEach(function(p){
+        for(var ring=1;ring<=6;ring++){
+          c.beginPath();
+          var base=ring*W*0.085*p[2];
+          for(var a=0;a<=Math.PI*2+0.01;a+=0.12){
+            var wob=1+0.16*Math.sin(a*3+ring*1.3)+0.09*Math.cos(a*5-ring);
+            var x=p[0]+Math.cos(a)*base*wob, y=p[1]+Math.sin(a)*base*0.82*wob;
+            if(a===0)c.moveTo(x,y); else c.lineTo(x,y);
+          }
+          c.closePath();
+          c.strokeStyle=hexA(t.accent2,0.20-ring*0.022); c.lineWidth=2.4; c.stroke();
+        }
+      });
+      var px=W*0.86, py=H*0.20;
+      c.shadowColor=hexA(t.accent,0.9); c.shadowBlur=34;
+      c.beginPath(); c.arc(px,py,W*0.030,0,Math.PI*2);
+      c.fillStyle=t.accent; c.fill(); c.shadowBlur=0;
+      c.beginPath(); c.arc(px,py,W*0.052,0,Math.PI*2);
+      c.strokeStyle=hexA(t.accent,0.85); c.lineWidth=4; c.stroke();
+      c.beginPath(); c.arc(px,py,W*0.082,0,Math.PI*2);
+      c.strokeStyle=hexA(t.accent,0.35); c.lineWidth=3; c.stroke();
+    }else if(t.motif==="frame"){
+      /* elegant thin double border + corner diamonds */
+      var i1=W*0.036, i2=W*0.052;
+      c.strokeStyle=hexA(t.accent,0.85); c.lineWidth=3;
+      c.strokeRect(i1,i1,W-2*i1,H-2*i1);
+      c.strokeStyle=hexA(t.accent2,0.55); c.lineWidth=1.6;
+      c.strokeRect(i2,i2,W-2*i2,H-2*i2);
+      [[i1,i1],[W-i1,i1],[i1,H-i1],[W-i1,H-i1]].forEach(function(p){
+        diamond(c,p[0],p[1],11,t.accent);
+      });
+      diamond(c,W/2,i1,10,t.accent2); diamond(c,W/2,H-i1,10,t.accent2);
+    }else if(t.motif==="arch"){
+      /* ornate arch + faint geometric star lattice */
+      for(var sx=W*0.14;sx<W;sx+=W*0.18)
+        for(var sy=H*0.10;sy<H;sy+=W*0.18)
+          star8(c,sx,sy,W*0.034,hexA(t.accent,0.055),2);
+      var ax=W*0.085,aw=W*0.83,ay=H*0.055,ah=H*0.89,r=aw/2;
+      c.shadowColor=hexA(t.accent,0.55); c.shadowBlur=22;
+      c.strokeStyle=hexA(t.accent,0.9); c.lineWidth=5;
       c.beginPath(); c.moveTo(ax,ay+ah); c.lineTo(ax,ay+r);
       c.arc(ax+r,ay+r,r,Math.PI,0); c.lineTo(ax+aw,ay+ah); c.stroke();
-      c.globalAlpha=0.25; c.lineWidth=3;
-      c.beginPath(); c.moveTo(ax+26,ay+ah); c.lineTo(ax+26,ay+r);
-      c.arc(ax+r,ay+r,r-26,Math.PI,0); c.lineTo(ax+aw-26,ay+ah); c.stroke();
-      c.globalAlpha=1;
+      c.shadowBlur=0;
+      c.strokeStyle=hexA(t.accent,0.38); c.lineWidth=2.4;
+      c.beginPath(); c.moveTo(ax+24,ay+ah); c.lineTo(ax+24,ay+r);
+      c.arc(ax+r,ay+r,r-24,Math.PI,0); c.lineTo(ax+aw-24,ay+ah); c.stroke();
+      diamond(c,W/2,ay+6,13,t.accent);
+      diamond(c,ax,ay+ah,10,t.accent); diamond(c,ax+aw,ay+ah,10,t.accent);
+    }else if(t.motif==="sun"){
+      /* sun disc + rays top-right, ember horizon arc */
+      var cx=W*0.84, cy=H*0.17, sr=W*0.17;
+      for(var i=0;i<24;i++){
+        var a=i/24*Math.PI*2;
+        c.beginPath();
+        c.moveTo(cx+Math.cos(a)*sr*1.18, cy+Math.sin(a)*sr*1.18);
+        c.lineTo(cx+Math.cos(a)*sr*(i%2?1.55:1.85), cy+Math.sin(a)*sr*(i%2?1.55:1.85));
+        c.strokeStyle=hexA(t.accent,i%2?0.20:0.34); c.lineWidth=i%2?3:5; c.stroke();
+      }
+      var sg=c.createRadialGradient(cx-sr*0.3,cy-sr*0.3,10,cx,cy,sr);
+      sg.addColorStop(0,"#fff3c4"); sg.addColorStop(0.55,t.accent); sg.addColorStop(1,"#ff7a2e");
+      c.shadowColor=hexA("#ff8c42",0.85); c.shadowBlur=70;
+      c.beginPath(); c.arc(cx,cy,sr,0,Math.PI*2); c.fillStyle=sg; c.fill();
+      c.shadowBlur=0;
+      for(var k=0;k<4;k++){
+        c.beginPath();
+        c.arc(W/2,H*1.28,W*(0.72+k*0.13),Math.PI*1.18,Math.PI*1.82);
+        c.strokeStyle=hexA(t.accent2,0.30-k*0.06); c.lineWidth=3; c.stroke();
+      }
+    }else if(t.motif==="horizon"){
+      /* neon perspective grid floor */
+      var hy=H*0.76;
+      c.shadowColor=hexA(t.accent,0.9); c.shadowBlur=26;
+      c.beginPath(); c.moveTo(0,hy); c.lineTo(W,hy);
+      c.strokeStyle=hexA(t.accent,0.95); c.lineWidth=4; c.stroke();
+      c.shadowBlur=0;
+      for(var v=-8;v<=8;v++){
+        c.beginPath(); c.moveTo(W/2+v*W*0.045,hy); c.lineTo(W/2+v*W*0.24,H);
+        c.strokeStyle=hexA(t.accent,0.30); c.lineWidth=2.4; c.stroke();
+      }
+      for(var j=1;j<=7;j++){
+        var yy=hy+Math.pow(j/7,1.7)*(H-hy);
+        c.beginPath(); c.moveTo(0,yy); c.lineTo(W,yy);
+        c.strokeStyle=hexA(t.accent,0.16+j*0.035); c.lineWidth=2.4; c.stroke();
+      }
     }
     c.restore();
-    var bg2=c.createLinearGradient(0,0,W,0);
-    bg2.addColorStop(0,t.accent); bg2.addColorStop(1,t.accent2);
-    c.fillStyle=bg2; c.fillRect(0,H-14,W,14);
   }
+
+  function drawBackground(c,W,H,t){
+    var g=c.createLinearGradient(0,0,W*0.35,H);
+    g.addColorStop(0,t.bg[0]); g.addColorStop(0.5,t.bg[1]); g.addColorStop(1,t.bg[2]);
+    c.fillStyle=g; c.fillRect(0,0,W,H);
+    glowSpot(c,W*0.85,H*0.13,W*0.95,t.glow,0.55);
+    glowSpot(c,W*0.08,H*0.92,W*0.85,t.glow2,t.light?0.20:0.30);
+    glowSpot(c,W*0.5,H*0.48,W*0.75,t.glow,0.22);
+    /* diagonal light sweep */
+    c.save();
+    c.translate(W/2,H/2); c.rotate(-0.42);
+    var sw=c.createLinearGradient(-W*0.55,0,W*0.1,0);
+    sw.addColorStop(0,"rgba(255,255,255,0)");
+    sw.addColorStop(0.5,t.light?"rgba(255,255,255,0.20)":"rgba(255,255,255,0.075)");
+    sw.addColorStop(1,"rgba(255,255,255,0)");
+    c.fillStyle=sw; c.fillRect(-W*0.55,-H,W*0.65,H*2);
+    c.restore();
+    drawMotif(c,W,H,t);
+    /* fine deterministic grain */
+    grainPoints(W,H,750,987654).forEach(function(p){
+      c.fillStyle=t.light?"rgba(120,85,20,"+(p.a*0.8)+")":"rgba(255,255,255,"+p.a+")";
+      c.fillRect(p.x,p.y,p.r,p.r);
+    });
+    /* vignette */
+    var vg=c.createRadialGradient(W/2,H*0.46,W*0.32,W/2,H*0.5,H*0.72);
+    vg.addColorStop(0,"rgba(0,0,0,0)");
+    vg.addColorStop(1,t.light?"rgba(101,67,12,0.20)":"rgba(0,0,0,0.42)");
+    c.fillStyle=vg; c.fillRect(0,0,W,H);
+    /* corner ornaments (frame/arch templates already carry their own) */
+    if(t.motif!=="frame"&&t.motif!=="arch"){
+      var ci=W*0.032, cl=W*0.055;
+      c.strokeStyle=hexA(t.accent,0.75); c.lineWidth=4; c.lineCap="round";
+      [[ci,ci,1,1],[W-ci,ci,-1,1],[ci,H-ci,1,-1],[W-ci,H-ci,-1,-1]].forEach(function(p){
+        c.beginPath();
+        c.moveTo(p[0]+p[2]*cl,p[1]); c.lineTo(p[0],p[1]); c.lineTo(p[0],p[1]+p[3]*cl);
+        c.stroke();
+      });
+    }
+    /* refined bottom accent bar */
+    var bg2=c.createLinearGradient(0,0,W,0);
+    bg2.addColorStop(0,t.accent2); bg2.addColorStop(0.5,t.accent); bg2.addColorStop(1,t.accent2);
+    c.shadowColor=hexA(t.accent,0.8); c.shadowBlur=18;
+    c.fillStyle=bg2; c.fillRect(0,H-10,W,10);
+    c.shadowBlur=0;
+  }
+
   function drawSpaced(c,text,cx,cy,spacing){
-    var widths=[].map.call(text,function(ch){return c.measureText(ch).width;});
-    var total=widths.reduce(function(a,b){return a+b;},0)+spacing*(text.length-1);
+    if(hasBengali(text)){ /* letter-spacing breaks Bengali conjuncts */
+      var prevA=c.textAlign; c.textAlign="center"; c.fillText(text,cx,cy); c.textAlign=prevA; return;
+    }
+    var chars=text.split("");
+    var widths=chars.map(function(ch){return c.measureText(ch).width;});
+    var total=widths.reduce(function(a,b){return a+b;},0)+spacing*(chars.length-1);
     var x=cx-total/2, prev=c.textAlign; c.textAlign="left";
-    [].forEach.call(text,function(ch,i){ c.fillText(ch,x,cy); x+=widths[i]+spacing; });
+    chars.forEach(function(ch,i){ c.fillText(ch,x,cy); x+=widths[i]+spacing; });
     c.textAlign=prev;
   }
+  function foilGradient(c,t,y0,y1){
+    var g=c.createLinearGradient(0,y0,0,y1);
+    g.addColorStop(0,t.foil[0]); g.addColorStop(0.52,t.foil[1]); g.addColorStop(1,t.foil[2]);
+    return g;
+  }
+
   function render(c,W,H,opts){
-    var t=getTemplate(state.template), z=zonesFor(W,H);
+    var t=getTemplate(state.template), z=zonesFor(W,H), u=W/1080;
     var align=$("align").value, center=align==="center";
     drawBackground(c,W,H,t);
     c.textBaseline="middle";
+
+    /* oversized faint watermark behind the headline panel */
+    c.save();
+    c.font="900 "+Math.round(W*0.62)+"px "+BN_FONT;
+    c.textAlign="center";
+    c.fillStyle=hexA(t.accent,t.light?0.08:0.065);
+    c.fillText(t.watermark,W*0.78,z.headline.y+z.headline.h*0.52);
+    c.restore();
+
+    /* kicker: dark-glass pill, accent border, glowing dot */
     var kicker=$("kicker").value.trim();
     if(kicker){
-      c.font=fontAt(t.footerFont,Math.round(W*0.036));
-      var kw=c.measureText(kicker).width+64, kh=z.kicker.h;
+      c.font=fontAt(t.footerFont,Math.round(W*0.037));
+      var tw=c.measureText(kicker).width;
+      var kw=tw+118*u, kh=z.kicker.h;
       var kx=center?(W-kw)/2:z.kicker.x, ky=z.kicker.y;
-      c.fillStyle=t.kickerBg; roundRect(c,kx,ky,kw,kh,kh/2); c.fill();
+      c.save();
+      c.shadowColor="rgba(0,0,0,0.35)"; c.shadowBlur=22; c.shadowOffsetY=8;
+      c.fillStyle=t.kickerGlass; roundRect(c,kx,ky,kw,kh,kh/2); c.fill();
+      c.shadowBlur=0; c.shadowOffsetY=0;
+      c.strokeStyle=hexA(t.accent,0.9); c.lineWidth=2.4;
+      roundRect(c,kx,ky,kw,kh,kh/2); c.stroke();
+      c.shadowColor=hexA(t.accent2,0.95); c.shadowBlur=16;
+      c.beginPath(); c.arc(kx+34*u,ky+kh/2,8*u,0,Math.PI*2);
+      c.fillStyle=t.accent2; c.fill(); c.shadowBlur=0;
       c.fillStyle=t.kickerText; c.textAlign="center";
-      c.fillText(kicker,kx+kw/2,ky+kh/2+2);
+      c.fillText(kicker,kx+kw/2+16*u,ky+kh/2+2);
+      c.restore();
     }
+
+    /* icon inside a double glowing ring on a glass disc */
     var icon=$("icon").value.trim();
     if(icon){
-      c.font=Math.round(z.icon.h*0.92)+"px 'Noto Color Emoji','Apple Color Emoji',sans-serif";
-      c.textAlign=center?"center":"left";
-      c.fillText(icon,center?W/2:z.icon.x,z.icon.y+z.icon.h/2);
+      var icx=center?W/2:z.icon.x+z.icon.h/2, icy=z.icon.y+z.icon.h/2, ir=z.icon.h/2;
+      c.save();
+      c.shadowColor="rgba(0,0,0,0.35)"; c.shadowBlur=26; c.shadowOffsetY=10;
+      c.beginPath(); c.arc(icx,icy,ir*0.94,0,Math.PI*2);
+      c.fillStyle=t.panel; c.fill();
+      c.shadowBlur=0; c.shadowOffsetY=0;
+      c.shadowColor=hexA(t.accent,0.85); c.shadowBlur=24;
+      c.beginPath(); c.arc(icx,icy,ir*0.94,0,Math.PI*2);
+      c.strokeStyle=hexA(t.accent,0.95); c.lineWidth=4.5; c.stroke();
+      c.shadowBlur=0;
+      c.beginPath(); c.arc(icx,icy,ir*0.80,0,Math.PI*2);
+      c.strokeStyle=hexA(t.accent2,0.55); c.lineWidth=2.2; c.stroke();
+      diamond(c,icx,icy-ir*0.94,9*u,t.accent);
+      c.font=Math.round(ir*1.08)+"px 'Noto Color Emoji','Apple Color Emoji',sans-serif";
+      c.textAlign="center";
+      c.fillText(icon,icx,icy+ir*0.04);
+      c.restore();
     }
+
+    /* headline on a glass panel, gold-foil highlight */
     var headline=$("headline").value.trim()||"হুক হেডলাইন";
     var highlight=$("highlight").value.trim();
-    var base=parseInt($("size").value,10)*(W/1080);
-    var fit=fitFontSize({text:headline,maxWidth:z.headline.w,maxHeight:z.headline.h,
-      baseSize:base,minSize:44*(W/1080),lineHeightRatio:1.22,
+    var base=parseInt($("size").value,10)*u;
+    var fit=fitFontSize({text:headline,maxWidth:z.headline.w-40*u,maxHeight:z.headline.h-90*u,
+      baseSize:base,minSize:44*u,lineHeightRatio:1.24,
       measureAtSize:function(s,size){ c.font=fontAt(t.headlineFont,size); return c.measureText(s).width; }});
     c.font=fontAt(t.headlineFont,fit.size);
+    var lineWidths=fit.lines.map(function(l){return c.measureText(l).width;});
+    var contentW=Math.max.apply(null,lineWidths.concat([1]));
     var blockH=fit.lines.length*fit.lineHeight;
-    var startY=z.headline.y+(z.headline.h-blockH)/2+fit.lineHeight/2;
+    var panel=panelRect(z.headline,contentW,blockH,W,center);
+    c.save();
+    c.shadowColor=t.light?"rgba(101,67,12,0.28)":"rgba(0,0,0,0.45)";
+    c.shadowBlur=44; c.shadowOffsetY=18;
+    c.fillStyle=t.panel; roundRect(c,panel.x,panel.y,panel.w,panel.h,44*u); c.fill();
+    c.shadowBlur=0; c.shadowOffsetY=0;
+    c.strokeStyle=t.panelLine; c.lineWidth=2;
+    roundRect(c,panel.x,panel.y,panel.w,panel.h,44*u); c.stroke();
+    /* inner top highlight */
+    var ih=c.createLinearGradient(0,panel.y,0,panel.y+panel.h*0.5);
+    ih.addColorStop(0,t.light?"rgba(255,255,255,0.55)":"rgba(255,255,255,0.13)");
+    ih.addColorStop(1,"rgba(255,255,255,0)");
+    c.fillStyle=ih; roundRect(c,panel.x+2,panel.y+2,panel.w-4,panel.h*0.5,42*u); c.fill();
+    /* accent tick on panel top edge */
+    var tickW=Math.min(panel.w*0.34,240*u);
+    var tickX=center?(W-tickW)/2:panel.x+panel.padX;
+    var tg=c.createLinearGradient(tickX,0,tickX+tickW,0);
+    tg.addColorStop(0,t.accent2); tg.addColorStop(1,t.accent);
+    c.fillStyle=tg; roundRect(c,tickX,panel.y-4*u,tickW,8*u,4*u); c.fill();
+    c.restore();
+
+    var startY=panel.y+(panel.h-blockH)/2+fit.lineHeight/2;
     fit.lines.forEach(function(line,li){
       var y=startY+li*fit.lineHeight;
       var segs=splitHighlight(line,highlight);
-      var totalW=segs.reduce(function(a,s){return a+c.measureText(s.text).width;},0);
-      var x=center?(W-totalW)/2:z.headline.x;
+      var totalW=lineWidths[li];
+      var x=center?(W-totalW)/2:panel.x+panel.padX;
       c.textAlign="left";
-      c.shadowColor="rgba(0,0,0,0.35)"; c.shadowBlur=18; c.shadowOffsetY=6;
+      c.save();
+      c.shadowColor=t.light?"rgba(101,67,12,0.30)":"rgba(0,0,0,0.55)";
+      c.shadowBlur=20; c.shadowOffsetY=7;
       segs.forEach(function(s){
-        c.fillStyle=s.highlighted?t.accent:t.text;
+        if(s.highlighted){
+          c.shadowColor=hexA(t.accent,0.55); c.shadowBlur=26;
+          c.fillStyle=foilGradient(c,t,y-fit.size*0.52,y+fit.size*0.52);
+        }else{
+          c.shadowColor=t.light?"rgba(101,67,12,0.30)":"rgba(0,0,0,0.55)"; c.shadowBlur=20;
+          if(t.light){ c.fillStyle=t.text; }
+          else{
+            var wg=c.createLinearGradient(0,y-fit.size*0.52,0,y+fit.size*0.52);
+            wg.addColorStop(0,"#ffffff"); wg.addColorStop(1,t.sub);
+            c.fillStyle=wg;
+          }
+        }
         c.fillText(s.text,x,y);
         x+=c.measureText(s.text).width;
       });
-      c.shadowBlur=0; c.shadowOffsetY=0;
+      c.restore();
     });
+
+    /* sub-line flanked by rules + diamonds */
     var sub=$("sub").value.trim();
     if(sub){
-      var subFit=fitFontSize({text:sub,maxWidth:z.sub.w,maxHeight:z.sub.h,
-        baseSize:52*(W/1080),minSize:30*(W/1080),lineHeightRatio:1.3,
+      var subFit=fitFontSize({text:sub,maxWidth:z.sub.w-120*u,maxHeight:z.sub.h,
+        baseSize:52*u,minSize:30*u,lineHeightRatio:1.3,
         measureAtSize:function(s,size){ c.font=fontAt(t.footerFont,size); return c.measureText(s).width; }});
       c.font=fontAt(t.footerFont,subFit.size); c.fillStyle=t.sub;
       c.textAlign=center?"center":"left";
@@ -366,13 +669,46 @@ if (typeof document!=="undefined"){
       subFit.lines.forEach(function(line,li){
         c.fillText(line,center?W/2:z.sub.x,sy+li*subFit.lineHeight);
       });
+      if(center&&subFit.lines.length===1){
+        var sw2=c.measureText(subFit.lines[0]).width, gap=34*u;
+        var lx1=z.margin, lx2=W/2-sw2/2-gap, rx1=W/2+sw2/2+gap, rx2=W-z.margin;
+        c.save(); c.lineWidth=2.4;
+        if(lx2-lx1>50*u){
+          var lg=c.createLinearGradient(lx1,0,lx2,0);
+          lg.addColorStop(0,"rgba(0,0,0,0)"); lg.addColorStop(1,hexA(t.accent,0.85));
+          c.strokeStyle=lg; c.beginPath(); c.moveTo(lx1,sy); c.lineTo(lx2,sy); c.stroke();
+          diamond(c,lx2+14*u,sy,7*u,t.accent);
+        }
+        if(rx2-rx1>50*u){
+          var rg2=c.createLinearGradient(rx1,0,rx2,0);
+          rg2.addColorStop(0,hexA(t.accent,0.85)); rg2.addColorStop(1,"rgba(0,0,0,0)");
+          c.strokeStyle=rg2; c.beginPath(); c.moveTo(rx1,sy); c.lineTo(rx2,sy); c.stroke();
+          diamond(c,rx1-14*u,sy,7*u,t.accent);
+        }
+        c.restore();
+      }
     }
+
+    /* footer: thin rule + diamond ornament, letterspaced brand */
     var footer=$("footerText").value.trim();
     if(footer){
-      c.font=fontAt(t.footerFont,Math.round(W*0.04));
+      var fy=z.footer.y+z.footer.h/2;
+      c.save();
+      var ruleY=z.footer.y-16*u;
+      var fg=c.createLinearGradient(z.margin,0,W-z.margin,0);
+      fg.addColorStop(0,"rgba(0,0,0,0)"); fg.addColorStop(0.5,hexA(t.accent,0.65)); fg.addColorStop(1,"rgba(0,0,0,0)");
+      c.strokeStyle=fg; c.lineWidth=2;
+      c.beginPath(); c.moveTo(z.margin,ruleY); c.lineTo(W-z.margin,ruleY); c.stroke();
+      diamond(c,W/2,ruleY,8*u,t.accent);
+      c.restore();
+      c.font=fontAt(t.footerFont,Math.round(W*0.041));
       c.fillStyle=t.footer;
-      drawSpaced(c,footer,W/2,z.footer.y+z.footer.h/2,t.footerSpacing*(W/1080));
+      c.save();
+      c.shadowColor=hexA(t.accent,t.light?0.25:0.5); c.shadowBlur=16;
+      drawSpaced(c,footer,W/2,fy,t.footerSpacing*u);
+      c.restore();
     }
+
     if(opts&&opts.guides){
       c.save();
       c.strokeStyle="rgba(255,60,60,0.9)"; c.setLineDash([16,12]); c.lineWidth=4;
