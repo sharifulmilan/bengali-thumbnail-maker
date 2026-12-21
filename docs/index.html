@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengali Thumbnail Maker — Real-Time Reel Thumbnail / থাম্বনেইল মেকার</title>
+<meta name="description" content="Make 1080×1920 Bengali Reel thumbnails in real time. Hook headline, highlight word, brand templates, PNG download. Free and offline.">
+<style>
+  :root{--navy:#071633;--gold:#f5c542;--cyan:#35d3f4;--ink:#eef3ff;--muted:#9fb2d8;--card:#0d2148;--line:#21407c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 600px at 80% -10%,#16407f 0%,var(--navy) 55%);color:var(--ink);min-height:100vh}
+  header{padding:22px 18px 6px;text-align:center}
+  header h1{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.15}
+  header h1 .gold{color:var(--gold)}
+  header p{margin:8px auto 0;color:var(--muted);max-width:640px;font-size:15px;line-height:1.5}
+  main{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:18px}
+  @media(max-width:860px){main{grid-template-columns:1fr}}
+  .panel{background:linear-gradient(180deg,var(--card),#0a1c3e);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .panel h2{margin:0 0 12px;font-size:17px;color:var(--gold)}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+  input[type=text],textarea,select{width:100%;background:#071633;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 12px;font:inherit;font-size:16px}
+  textarea{resize:vertical;min-height:76px;line-height:1.45}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+  input[type=range]{width:100%;accent-color:var(--gold)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+  button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#10295c;color:var(--ink);padding:11px 14px;font-weight:700}
+  button:hover{border-color:var(--gold)}
+  button.primary{background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#231600;border:none}
+  button.cyan{background:linear-gradient(135deg,var(--cyan),#2b7fff);color:#00182b;border:none}
+  .templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}
+  .tpl{padding:10px 8px;font-size:13px;line-height:1.3}
+  .tpl .sw{display:block;height:34px;border-radius:8px;margin-bottom:7px;border:1px solid rgba(255,255,255,.25)}
+  .tpl.active{outline:2px solid var(--gold);outline-offset:1px}
+  .presets{display:flex;flex-direction:column;gap:8px}
+  .presets button{text-align:left;font-weight:600}
+  .hint{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}
+  .hint b{color:var(--gold)}
+  .check{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink);margin-top:14px;cursor:pointer}
+  .check input{width:19px;height:19px;accent-color:var(--gold)}
+  .preview-wrap{text-align:center}
+  canvas#preview{width:min(100%,405px);aspect-ratio:9/16;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#071633}
+  .dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 18px 30px;line-height:1.7}
+  footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bengali <span class="gold">Thumbnail Maker</span></h1>
+  <p>বাংলা রিলের থাম্বনেইল বানান রিয়েল-টাইমে — হুক হেডলাইন লিখুন, টেমপ্লেট বাছুন, 1080×1920 PNG ডাউনলোড করুন।<br>
+  Type a hook headline, pick a template, download a 1080×1920 PNG. Free, offline, no sign-up.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Controls">
+    <h2>১. টেমপ্লেট / Template</h2>
+    <div class="templates" id="templates"></div>
+    <div class="row" style="margin-top:10px"><button type="button" id="randomBtn">🎲 Random template</button></div>
+    <h2 style="margin-top:22px">২. লেখা / Text</h2>
+    <label for="kicker">Kicker / eyebrow (উপরের ছোট লেখা)</label>
+    <input type="text" id="kicker" value="বাংলাদেশের মানচিত্র" maxlength="60">
+    <label for="icon">Big icon / emoji (ঐচ্ছিক)</label>
+    <input type="text" id="icon" value="🗺️" maxlength="8">
+    <label for="headline">Big headline / বড় হুক হেডলাইন</label>
+    <textarea id="headline" maxlength="140">মাত্র ১৭৮ মিটার!</textarea>
+    <div class="hint" id="readHint"></div>
+    <label for="highlight">Highlight word / phrase (অ্যাকসেন্ট রঙে)</label>
+    <input type="text" id="highlight" value="১৭৮ মিটার" maxlength="60">
+    <label for="sub">Sub-line / নিচের লেখা</label>
+    <input type="text" id="sub" value="তিন বিঘা করিডোরের গল্প" maxlength="80">
+    <label for="footerText">Footer brand / ফুটার</label>
+    <input type="text" id="footerText" value="বাংলা এক্সপ্লেইনার" maxlength="60">
+    <label for="size">Headline size / হেডলাইন সাইজ: <span id="sizeVal">150</span>px</label>
+    <input type="range" id="size" min="80" max="200" step="2" value="150">
+    <label for="align">Alignment / সাজানো</label>
+    <select id="align">
+      <option value="center" selected>Center / মাঝখানে</option>
+      <option value="left">Left / বামে</option>
+    </select>
+    <label class="check"><input type="checkbox" id="guides"> Safe-zone guides (Reel UI areas)</label>
+    <h2 style="margin-top:22px">৩. উদাহরণ হুক / Example hooks</h2>
+    <div class="presets" id="presets"></div>
+  </section>
+  <section class="panel preview-wrap" aria-label="Preview">
+    <h2>লাইভ প্রিভিউ / Live preview · 1080×1920</h2>
+    <canvas id="preview" width="1080" height="1920"></canvas>
+    <div class="dl">
+      <button type="button" class="primary" id="dlPortrait">⬇ PNG 1080×1920</button>
+      <button type="button" class="cyan" id="dlSquare">⬇ PNG 1080×1080</button>
+    </div>
+    <p class="hint">Tip: thumbnail = first frame. Big hook, ≤6 words, one highlight word.<br>
+    টিপস: থাম্বনেইলই প্রথম ফ্রেম — বড় হুক, ৬ শব্দের মধ্যে, একটা হাইলাইট শব্দ।</p>
+  </section>
+</main>
+<footer>
+  Bengali Thumbnail Maker v0.1.0 · by <b>Shariful Milan</b> · MIT licence<br>
+  <a href="https://github.com/sharifulmilan/bengali-thumbnail-maker">github.com/sharifulmilan/bengali-thumbnail-maker</a>
+</footer>
+<script>
+/*PURE-START*/
+"use strict";
+var TEMPLATES = [
+  {id:"explainer-navy", name:"Explainer Navy", nameBn:"এক্সপ্লেইনার নেভি",
+   bg:["#04122e","#0b2a63","#123a7d"], glow:"#1d5fd1", pattern:"dots",
+   text:"#ffffff", accent:"#f5c542", accent2:"#35d3f4", sub:"#c9d9ff",
+   kickerBg:"#f5c542", kickerText:"#231600", footer:"#f5c542",
+   footerDefault:"বাংলা এক্সপ্লেইনার", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   footerFont:"700 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif", footerSpacing:2},
+  {id:"shariful-cream", name:"Shariful Cream", nameBn:"শরিফুল ক্রিম",
+   bg:["#fff8ec","#fdf0d8","#f7e3bd"], glow:"#e9c46a", pattern:"grid",
+   text:"#173d2c", accent:"#b8860b", accent2:"#1d6a4a", sub:"#4a5d50",
+   kickerBg:"#173d2c", kickerText:"#fdf0d8", footer:"#173d2c",
+   footerDefault:"SHARIFUL MILAN", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   footerFont:"700 {s}px Georgia,'Times New Roman',serif", footerSpacing:10},
+  {id:"islamic-teal", name:"Islamic Teal", nameBn:"ইসলামিক টিল",
+   bg:["#01181a","#02282b","#043a3a"], glow:"#0e6b5c", pattern:"arch",
+   text:"#ffffff", accent:"#e8c15a", accent2:"#7fe3c3", sub:"#cfe8dd",
+   kickerBg:"#e8c15a", kickerText:"#231600", footer:"#e8c15a",
+   footerDefault:"Light of Allah", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   footerFont:"700 {s}px Georgia,'Times New Roman',serif", footerSpacing:4},
+  {id:"sunset-amber", name:"Sunset Amber", nameBn:"সানসেট অ্যাম্বার",
+   bg:["#2b0a1e","#6d1230","#b33a1f"], glow:"#ff8c42", pattern:"dots",
+   text:"#ffffff", accent:"#ffd166", accent2:"#ff8fa3", sub:"#ffe3d3",
+   kickerBg:"#ffd166", kickerText:"#331a00", footer:"#ffd166",
+   footerDefault:"বাংলা এক্সপ্লেইনার", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   footerFont:"700 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif", footerSpacing:2},
+  {id:"emerald-neon", name:"Emerald Neon", nameBn:"এমারল্ড নিয়ন",
+   bg:["#02120c","#04301f","#065c36"], glow:"#12d67f", pattern:"grid",
+   text:"#ffffff", accent:"#3dff9e", accent2:"#c6ff5e", sub:"#c9ffe2",
+   kickerBg:"#3dff9e", kickerText:"#02240f", footer:"#3dff9e",
+   footerDefault:"SHARIFUL MILAN", headlineFont:"800 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif",
+   footerFont:"700 {s}px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif", footerSpacing:6}
+];
+var PRESETS = [
+  {label:"মাত্র ১৭৮ মিটার!", kicker:"বাংলাদেশের মানচিত্র", icon:"🗺️",
+   headline:"মাত্র ১৭৮ মিটার!", highlight:"১৭৮ মিটার", sub:"তিন বিঘা করিডোরের গল্প", template:"emerald-neon"},
+  {label:"ফ্রিজ ঠান্ডা রাখে কীভাবে?", kicker:"মেশিনের ভেতরে", icon:"🧊",
+   headline:"ফ্রিজ ঠান্ডা রাখে কীভাবে?", highlight:"ঠান্ডা", sub:"কম্প্রেসরের আসল কাজ", template:"explainer-navy"},
+  {label:"বাংলাদেশের সবচেয়ে উঁচু জায়গা?", kicker:"বাংলাদেশ", icon:"⛰️",
+   headline:"বাংলাদেশের সবচেয়ে উঁচু জায়গা?", highlight:"উঁচু জায়গা", sub:"বান্দরবানের পাহাড়ে", template:"shariful-cream"},
+  {label:"একমাত্র প্রবাল দ্বীপ?", kicker:"সেন্ট মার্টিন", icon:"🏝️",
+   headline:"একমাত্র প্রবাল দ্বীপ?", highlight:"প্রবাল দ্বীপ", sub:"জোয়ারে বদলে যায় আকার", template:"explainer-navy"},
+  {label:"আল্লাহর রহমত থেকে নিরাশ হয়ো না", kicker:"কুরআনের আয়াত", icon:"🌙",
+   headline:"আল্লাহর রহমত থেকে নিরাশ হয়ো না", highlight:"রহমত", sub:"সূরা যুমার ৩৯:৫৩", template:"islamic-teal"},
+  {label:"জোয়ারে দুই ভাগ!", kicker:"অবাক বাংলাদেশ", icon:"🌊",
+   headline:"জোয়ারে দুই ভাগ!", highlight:"দুই ভাগ", sub:"এই দ্বীপের রহস্য", template:"sunset-amber"}
+];
+function getTemplate(id){
+  for (var i=0;i<TEMPLATES.length;i++) if (TEMPLATES[i].id===id) return TEMPLATES[i];
+  return TEMPLATES[0];
+}
+function countWords(text){
+  var t=(text||"").trim(); if(!t) return 0;
+  return t.split(/\s+/).filter(Boolean).length;
+}
+function readabilityHint(headline){
+  var words=countWords(headline), chars=(headline||"").trim().length;
+  var level,msg;
+  if(words===0){level="empty";msg="হেডলাইন লিখুন — Write a headline.";}
+  else if(words<=6){level="ideal";msg="দারুণ! "+words+" শব্দ — ideal hook length (≤6 words).";}
+  else if(words<=9){level="ok";msg=words+" শব্দ — readable, but ≤6 words hits harder.";}
+  else{level="long";msg=words+" শব্দ — too long for a thumbnail. Cut to ≤6 words.";}
+  return {words:words,chars:chars,level:level,message:msg};
+}
+function splitHighlight(headline, highlight){
+  headline=headline||""; highlight=(highlight||"").trim();
+  if(!highlight) return [{text:headline,highlighted:false}];
+  var idx=headline.indexOf(highlight);
+  if(idx<0) return [{text:headline,highlighted:false}];
+  var out=[];
+  if(idx>0) out.push({text:headline.slice(0,idx),highlighted:false});
+  out.push({text:highlight,highlighted:true});
+  var rest=headline.slice(idx+highlight.length);
+  if(rest) out.push({text:rest,highlighted:false});
+  return out;
+}
+function wrapText(text, maxWidth, measure){
+  var lines=[];
+  (text||"").split("\n").forEach(function(par){
+    var words=par.trim().split(/\s+/).filter(Boolean);
+    if(!words.length){ return; }
+    var line=words[0];
+    for(var i=1;i<words.length;i++){
+      var trial=line+" "+words[i];
+      if(measure(trial)<=maxWidth){ line=trial; }
+      else { lines.push(line); line=words[i]; }
+    }
+    lines.push(line);
+  });
+  return lines;
+}
+function fitFontSize(opts){
+  var base=opts.baseSize, min=opts.minSize||36, ratio=opts.lineHeightRatio||1.22;
+  for(var size=base; size>=min; size-=2){
+    var lines=wrapText(opts.text, opts.maxWidth, function(s){return opts.measureAtSize(s,size);});
+    var fitsWidth=lines.every(function(l){return opts.measureAtSize(l,size)<=opts.maxWidth;});
+    var fitsHeight=lines.length*size*ratio<=opts.maxHeight;
+    if(fitsWidth&&fitsHeight) return {size:size,lines:lines,lineHeight:size*ratio};
+  }
+  var lines2=wrapText(opts.text, opts.maxWidth, function(s){return opts.measureAtSize(s,min);});
+  return {size:min,lines:lines2,lineHeight:min*ratio};
+}
+function zonesFor(W,H){
+  var m=Math.round(W*0.075), portrait=H>W;
+  var safeTop=Math.round(H*(portrait?0.115:0.06));
+  var safeBottom=Math.round(H*(portrait?0.17:0.08));
+  var kickerH=Math.round(H*0.045), iconH=Math.round(H*(portrait?0.095:0.11));
+  var footerH=Math.round(H*0.05);
+  var y=safeTop;
+  var kicker={x:m,y:y,w:W-2*m,h:kickerH}; y+=kickerH+Math.round(H*0.018);
+  var icon={x:m,y:y,w:W-2*m,h:iconH}; y+=iconH+Math.round(H*0.015);
+  var footer={x:m,y:H-safeBottom-footerH,w:W-2*m,h:footerH};
+  var subH=Math.round(H*0.075);
+  var sub={x:m,y:footer.y-Math.round(H*0.025)-subH,w:W-2*m,h:subH};
+  var headline={x:m,y:y,w:W-2*m,h:sub.y-Math.round(H*0.02)-y};
+  return {margin:m,safeTop:safeTop,safeBottom:safeBottom,
+          kicker:kicker,icon:icon,headline:headline,sub:sub,footer:footer};
+}
+function pickRandomTemplate(currentId, rand){
+  var pool=TEMPLATES.filter(function(t){return t.id!==currentId;});
+  var r=(typeof rand==="function"?rand():Math.random());
+  return pool[Math.min(pool.length-1,Math.floor(r*pool.length))].id;
+}
+function fontAt(templateFont,size){ return templateFont.replace("{s}",String(Math.round(size))); }
+if (typeof module!=="undefined" && module.exports){
+  module.exports={TEMPLATES:TEMPLATES,PRESETS:PRESETS,getTemplate:getTemplate,
+    countWords:countWords,readabilityHint:readabilityHint,splitHighlight:splitHighlight,
+    wrapText:wrapText,fitFontSize:fitFontSize,zonesFor:zonesFor,
+    pickRandomTemplate:pickRandomTemplate,fontAt:fontAt};
+}
+/*PURE-END*/
+if (typeof document!=="undefined"){
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var canvas=$("preview"), ctx=canvas.getContext("2d");
+  var state={template:"explainer-navy"};
+  var tplBox=$("templates");
+  TEMPLATES.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tpl"; b.dataset.id=t.id;
+    b.innerHTML='<span class="sw" style="background:linear-gradient(135deg,'+t.bg[0]+','+t.bg[2]+')"></span>'+t.nameBn+'<br>'+t.name;
+    b.addEventListener("click",function(){
+      state.template=t.id; $("footerText").value=t.footerDefault;
+      syncTemplateButtons(); draw();
+    });
+    tplBox.appendChild(b);
+  });
+  function syncTemplateButtons(){
+    Array.prototype.forEach.call(tplBox.children,function(b){
+      b.classList.toggle("active",b.dataset.id===state.template);
+    });
+  }
+  var presetBox=$("presets");
+  PRESETS.forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=p.icon+"  "+p.label;
+    b.addEventListener("click",function(){
+      $("kicker").value=p.kicker; $("icon").value=p.icon;
+      $("headline").value=p.headline; $("highlight").value=p.highlight;
+      $("sub").value=p.sub; state.template=p.template;
+      $("footerText").value=getTemplate(p.template).footerDefault;
+      syncTemplateButtons(); draw();
+    });
+    presetBox.appendChild(b);
+  });
+  $("randomBtn").addEventListener("click",function(){
+    state.template=pickRandomTemplate(state.template);
+    $("footerText").value=getTemplate(state.template).footerDefault;
+    syncTemplateButtons(); draw();
+  });
+  function roundRect(c,x,y,w,h,r){
+    c.beginPath();
+    c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+    c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+  }
+  function drawBackground(c,W,H,t){
+    var g=c.createLinearGradient(0,0,W*0.3,H);
+    g.addColorStop(0,t.bg[0]); g.addColorStop(0.55,t.bg[1]); g.addColorStop(1,t.bg[2]);
+    c.fillStyle=g; c.fillRect(0,0,W,H);
+    var rg=c.createRadialGradient(W*0.82,H*0.16,40,W*0.82,H*0.16,W*0.95);
+    rg.addColorStop(0,t.glow+"55"); rg.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=rg; c.fillRect(0,0,W,H);
+    c.save();
+    if(t.pattern==="dots"){
+      c.fillStyle="rgba(255,255,255,0.13)";
+      for(var x=54;x<W;x+=72) for(var y=54;y<H;y+=72){
+        c.beginPath(); c.arc(x,y,4,0,Math.PI*2); c.fill();
+      }
+    }else if(t.pattern==="grid"){
+      c.strokeStyle="rgba(120,90,20,0.14)"; c.lineWidth=2;
+      for(var gx=0;gx<=W;gx+=90){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,H);c.stroke();}
+      for(var gy=0;gy<=H;gy+=90){c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);c.stroke();}
+    }else if(t.pattern==="arch"){
+      c.strokeStyle=t.accent; c.globalAlpha=0.55; c.lineWidth=6;
+      var ax=W*0.09,aw=W*0.82,ay=H*0.07,ah=H*0.86,r=aw/2;
+      c.beginPath(); c.moveTo(ax,ay+ah); c.lineTo(ax,ay+r);
+      c.arc(ax+r,ay+r,r,Math.PI,0); c.lineTo(ax+aw,ay+ah); c.stroke();
+      c.globalAlpha=0.25; c.lineWidth=3;
+      c.beginPath(); c.moveTo(ax+26,ay+ah); c.lineTo(ax+26,ay+r);
+      c.arc(ax+r,ay+r,r-26,Math.PI,0); c.lineTo(ax+aw-26,ay+ah); c.stroke();
+      c.globalAlpha=1;
+    }
+    c.restore();
+    var bg2=c.createLinearGradient(0,0,W,0);
+    bg2.addColorStop(0,t.accent); bg2.addColorStop(1,t.accent2);
+    c.fillStyle=bg2; c.fillRect(0,H-14,W,14);
+  }
+  function drawSpaced(c,text,cx,cy,spacing){
+    var widths=[].map.call(text,function(ch){return c.measureText(ch).width;});
+    var total=widths.reduce(function(a,b){return a+b;},0)+spacing*(text.length-1);
+    var x=cx-total/2, prev=c.textAlign; c.textAlign="left";
+    [].forEach.call(text,function(ch,i){ c.fillText(ch,x,cy); x+=widths[i]+spacing; });
+    c.textAlign=prev;
+  }
+  function render(c,W,H,opts){
+    var t=getTemplate(state.template), z=zonesFor(W,H);
+    var align=$("align").value, center=align==="center";
+    drawBackground(c,W,H,t);
+    c.textBaseline="middle";
+    var kicker=$("kicker").value.trim();
+    if(kicker){
+      c.font=fontAt(t.footerFont,Math.round(W*0.036));
+      var kw=c.measureText(kicker).width+64, kh=z.kicker.h;
+      var kx=center?(W-kw)/2:z.kicker.x, ky=z.kicker.y;
+      c.fillStyle=t.kickerBg; roundRect(c,kx,ky,kw,kh,kh/2); c.fill();
+      c.fillStyle=t.kickerText; c.textAlign="center";
+      c.fillText(kicker,kx+kw/2,ky+kh/2+2);
+    }
+    var icon=$("icon").value.trim();
+    if(icon){
+      c.font=Math.round(z.icon.h*0.92)+"px 'Noto Color Emoji','Apple Color Emoji',sans-serif";
+      c.textAlign=center?"center":"left";
+      c.fillText(icon,center?W/2:z.icon.x,z.icon.y+z.icon.h/2);
+    }
+    var headline=$("headline").value.trim()||"হুক হেডলাইন";
+    var highlight=$("highlight").value.trim();
+    var base=parseInt($("size").value,10)*(W/1080);
+    var fit=fitFontSize({text:headline,maxWidth:z.headline.w,maxHeight:z.headline.h,
+      baseSize:base,minSize:44*(W/1080),lineHeightRatio:1.22,
+      measureAtSize:function(s,size){ c.font=fontAt(t.headlineFont,size); return c.measureText(s).width; }});
+    c.font=fontAt(t.headlineFont,fit.size);
+    var blockH=fit.lines.length*fit.lineHeight;
+    var startY=z.headline.y+(z.headline.h-blockH)/2+fit.lineHeight/2;
+    fit.lines.forEach(function(line,li){
+      var y=startY+li*fit.lineHeight;
+      var segs=splitHighlight(line,highlight);
+      var totalW=segs.reduce(function(a,s){return a+c.measureText(s.text).width;},0);
+      var x=center?(W-totalW)/2:z.headline.x;
+      c.textAlign="left";
+      c.shadowColor="rgba(0,0,0,0.35)"; c.shadowBlur=18; c.shadowOffsetY=6;
+      segs.forEach(function(s){
+        c.fillStyle=s.highlighted?t.accent:t.text;
+        c.fillText(s.text,x,y);
+        x+=c.measureText(s.text).width;
+      });
+      c.shadowBlur=0; c.shadowOffsetY=0;
+    });
+    var sub=$("sub").value.trim();
+    if(sub){
+      var subFit=fitFontSize({text:sub,maxWidth:z.sub.w,maxHeight:z.sub.h,
+        baseSize:52*(W/1080),minSize:30*(W/1080),lineHeightRatio:1.3,
+        measureAtSize:function(s,size){ c.font=fontAt(t.footerFont,size); return c.measureText(s).width; }});
+      c.font=fontAt(t.footerFont,subFit.size); c.fillStyle=t.sub;
+      c.textAlign=center?"center":"left";
+      var sy=z.sub.y+z.sub.h/2-(subFit.lines.length-1)*subFit.lineHeight/2;
+      subFit.lines.forEach(function(line,li){
+        c.fillText(line,center?W/2:z.sub.x,sy+li*subFit.lineHeight);
+      });
+    }
+    var footer=$("footerText").value.trim();
+    if(footer){
+      c.font=fontAt(t.footerFont,Math.round(W*0.04));
+      c.fillStyle=t.footer;
+      drawSpaced(c,footer,W/2,z.footer.y+z.footer.h/2,t.footerSpacing*(W/1080));
+    }
+    if(opts&&opts.guides){
+      c.save();
+      c.strokeStyle="rgba(255,60,60,0.9)"; c.setLineDash([16,12]); c.lineWidth=4;
+      c.strokeRect(8,8,W-16,z.safeTop);
+      c.strokeRect(8,H-z.safeBottom,W-16,z.safeBottom-8);
+      c.setLineDash([]); c.fillStyle="rgba(255,60,60,0.95)";
+      c.font="700 34px system-ui,sans-serif"; c.textAlign="center";
+      c.fillText("SAFE ZONE — Reel UI",W/2,z.safeTop/2);
+      c.fillText("SAFE ZONE — caption / buttons",W/2,H-z.safeBottom/2);
+      c.restore();
+    }
+  }
+  function draw(){
+    $("sizeVal").textContent=$("size").value;
+    var hint=readabilityHint($("headline").value);
+    $("readHint").innerHTML="<b>"+hint.words+" words · "+hint.chars+" chars</b> — "+hint.message;
+    render(ctx,1080,1920,{guides:$("guides").checked});
+  }
+  ["kicker","icon","headline","highlight","sub","footerText","size","align","guides"]
+    .forEach(function(id){
+      $(id).addEventListener("input",draw);
+      $(id).addEventListener("change",draw);
+    });
+  function download(W,H,name){
+    var off=document.createElement("canvas"); off.width=W; off.height=H;
+    render(off.getContext("2d"),W,H,{guides:false});
+    off.toBlob(function(blob){
+      if(!blob) return;
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob); a.download=name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    },"image/png");
+  }
+  $("dlPortrait").addEventListener("click",function(){download(1080,1920,"bengali-thumbnail-1080x1920.png");});
+  $("dlSquare").addEventListener("click",function(){download(1080,1080,"bengali-thumbnail-1080x1080.png");});
+  syncTemplateButtons(); draw();
+})();
+}
+</script>
+</body>
+</html>
